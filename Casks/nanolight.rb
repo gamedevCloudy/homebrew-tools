@@ -1,6 +1,6 @@
 cask "nanolight" do
-  version "0.2.13"
-  sha256 "69139bce3a92244c12fa5ee38e3c0a643dde5e4b5aca5cbf02638a54bcc1abac"
+  version "0.2.16"
+  sha256 "526203e8a3d410cee46f2e08601d5b4fd787bc7210fefeebef9efb7058a91eaa"
 
   url "https://github.com/justrach/nanolight/releases/download/v#{version}/nanolight-macos-arm64.dmg"
   name "Nanolight"
