@@ -1,0 +1,29 @@
+# Points Casks/nanodraw.rb at nanodraw's latest release.
+name: Bump nanodraw
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/gamedevCloudy/nanodraw/releases/latest -q .tag_name)
+          version="${tag#v}"
+          grep -q "version \"$version\"" Casks/nanodraw.rb && { echo "already $version"; exit 0; }
+          sha=$(gh release download "$tag" --repo gamedevCloudy/nanodraw -p Nanodraw-macos-arm64.dmg.sha256 -O - | cut -d' ' -f1)
+          echo "$sha" | grep -Eq '^[0-9a-f]{64}$'
+          sed -i -e "s/^  version \".*\"/  version \"$version\"/" -e "s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/nanodraw.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898783+github-actions[bot]@users.noreply.github.com"
+          git commit -am "nanodraw $version"
+          git push
